@@ -7,15 +7,15 @@ Run AI models on your computer and connect your apps to local and remote models 
 | System | Download | How to install |
 | --- | --- | --- |
 | **Windows** · x64 | [Routey-win-Setup.exe](https://github.com/Kwarkly/routey/releases/latest/download/Routey-win-Setup.exe) | Run the installer. No administrator rights needed. |
-| **macOS 15+** · Apple Silicon | [Routey-osx-Setup.pkg](https://github.com/Kwarkly/routey/releases/latest/download/Routey-osx-Setup.pkg) | Open the installer, then launch Routey from Applications. |
+| **macOS 15+** · Apple Silicon | [Routey.dmg](https://github.com/Kwarkly/routey/releases/latest/download/Routey.dmg) | Open the disk image and drag Routey into Applications. Eject the image, then open Routey from Applications. |
 | **Linux** · x64 | [Routey.AppImage](https://github.com/Kwarkly/routey/releases/latest/download/Routey.AppImage) | Run `chmod +x Routey.AppImage`, then `./Routey.AppImage`. |
+| **Linux** · arm64 | [Routey-linux-arm64.AppImage](https://github.com/Kwarkly/routey/releases/latest/download/Routey-linux-arm64.AppImage) | Run `chmod +x Routey-linux-arm64.AppImage`, then `./Routey-linux-arm64.AppImage`. |
 
 <details>
-<summary>Portable apps and file verification</summary>
+<summary>Windows portable app and file verification</summary>
 
 - **Windows** · Extract [Routey-win-Portable.zip](https://github.com/Kwarkly/routey/releases/latest/download/Routey-win-Portable.zip) and open `Routey.exe`.
-- **macOS** · Extract [Routey-osx-Portable.zip](https://github.com/Kwarkly/routey/releases/latest/download/Routey-osx-Portable.zip) and open `Routey.app`.
-- **Linux** · Download [Routey.AppImage.sig](https://github.com/Kwarkly/routey/releases/latest/download/Routey.AppImage.sig) to [verify the AppImage](https://github.com/Kwarkly/routey#verify-the-linux-download).
+- **Linux** · Download [Routey.AppImage.sig](https://github.com/Kwarkly/routey/releases/latest/download/Routey.AppImage.sig) or [Routey-linux-arm64.AppImage.sig](https://github.com/Kwarkly/routey/releases/latest/download/Routey-linux-arm64.AppImage.sig) to [verify the AppImage](https://github.com/Kwarkly/routey#verify-the-linux-download).
 
 Routey uses the `.json`, `.json.sig` and `.nupkg` files for updates. The signed `SHA256SUMS` list is for manual verification.
 
@@ -34,9 +34,10 @@ Routey checks for signed updates automatically. When an update is ready, choose 
 <details>
 <summary>Check the AppImage signature with OpenSSL 3</summary>
 
-Save `Routey.AppImage` and `Routey.AppImage.sig` in the same folder. Open a terminal there and run the following commands before launching the app.
+Save the AppImage and its matching `.sig` file in the same folder. Open a terminal there. For arm64, change the first line to `app=Routey-linux-arm64.AppImage`. Run the commands before launching the app.
 
 ```sh
+app=Routey.AppImage
 (
   set -eu
   tmp=$(mktemp -d)
@@ -46,9 +47,9 @@ Save `Routey.AppImage` and `Routey.AppImage.sig` in the same folder. Open a term
 MCowBQYDK2VwAyEAqGHq5IsJkOnB8lGDEdd+FHeT25sM2sOQl8WVB7hp5tE=
 -----END PUBLIC KEY-----
 KEY
-  { printf '%s\n' Routey.AppImage; cat Routey.AppImage; } > "$tmp/message"
+  { printf '%s\n' "$app"; cat "$app"; } > "$tmp/message"
   openssl pkeyutl -verify -rawin -pubin -inkey "$tmp/key.pem" \
-    -in "$tmp/message" -sigfile Routey.AppImage.sig
+    -in "$tmp/message" -sigfile "$app.sig"
 )
 ```
 
