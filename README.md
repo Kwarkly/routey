@@ -2,6 +2,8 @@
 
 Run AI models on your computer and connect your apps to local and remote models through one API.
 
+![Routey showing five models across three example computers, with load switches and memory usage for each model](assets/routey.png)
+
 ## Download Routey
 
 | System | Download | How to install |
